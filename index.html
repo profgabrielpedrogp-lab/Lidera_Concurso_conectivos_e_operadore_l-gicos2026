@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lidera Concursos | Quiz de Conectivos Lógicos</title>
+
+<!-- Open Graph / WhatsApp preview -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quiz de Conectivos Lógicos | Lidera Concursos">
+<meta property="og:description" content="Teste seus conhecimentos em Lógica Proposicional com este quiz interativo do Lidera Concursos.">
+<meta property="og:image" content="https://SEU-USUARIO.github.io/NOME-DO-REPO/cover.png">
+<meta property="og:url" content="https://SEU-USUARIO.github.io/NOME-DO-REPO/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter Card (algumas versões do WhatsApp/Web reaproveitam) -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quiz de Conectivos Lógicos | Lidera Concursos">
+<meta name="twitter:description" content="Teste seus conhecimentos em Lógica Proposicional com este quiz interativo do Lidera Concursos.">
+<meta name="twitter:image" content="https://SEU-USUARIO.github.io/NOME-DO-REPO/cover.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root{
+    --bg: #0b0b0c;
+    --bg-panel: #141416;
+    --bg-panel-2: #1b1b1e;
+    --gold: #e8ac2e;
+    --gold-bright: #f4c04a;
+    --gold-dim: #8a6a1f;
+    --white: #f4f2ec;
+    --muted: #9a968c;
+    --good: #3fae6a;
+    --bad: #d2513f;
+    --line: #2a2a2c;
+    --radius: 14px;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0; padding:0;
+    background: radial-gradient(circle at 50% -10%, #1a1a1c 0%, #0b0b0c 55%);
+    color: var(--white);
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height:100vh;
+  }
+
+  .wrap{
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px 18px 60px;
+  }
+
+  /* HEADER / BRAND */
+  .brand{
+    display:flex; align-items:center; gap:14px;
+    margin-bottom: 26px;
+  }
+  .brand-badge{
+    width:52px; height:52px; border-radius:50%;
+    border: 2px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    background: #000;
+    flex-shrink:0;
+    position:relative;
+  }
+  .brand-badge svg{ width:26px; height:26px; }
+  .brand-text .eyebrow{
+    font-family:'Oswald', sans-serif;
+    letter-spacing:.18em;
+    font-size:11px;
+    color: var(--gold);
+    text-transform:uppercase;
+  }
+  .brand-text h1{
+    font-family:'Oswald', sans-serif;
+    font-size: 21px;
+    margin: 2px 0 0;
+    letter-spacing: .02em;
+  }
+  .brand-text h1 span{ color: var(--gold); }
+
+  /* CARD */
+  .card{
+    background: linear-gradient(180deg, var(--bg-panel) 0%, var(--bg-panel-2) 100%);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px 26px;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,.6);
+  }
+
+  .screen{ display:none; }
+  .screen.active{ display:block; }
+
+  /* START SCREEN */
+  .tagline{
+    color: var(--muted);
+    font-size: 14px;
+    line-height:1.6;
+    margin: 0 0 22px;
+  }
+  .stat-row{
+    display:flex; gap:10px; margin-bottom: 24px; flex-wrap:wrap;
+  }
+  .stat-chip{
+    border:1px solid var(--line);
+    background: rgba(232,172,46,.06);
+    border-radius:999px;
+    padding: 7px 14px;
+    font-size:12.5px;
+    color: var(--gold-bright);
+    display:flex; align-items:center; gap:6px;
+  }
+  .connective-grid{
+    display:grid; grid-template-columns: repeat(5, 1fr); gap:8px;
+    margin-bottom:24px;
+  }
+  .conn-chip{
+    text-align:center;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:9px 4px;
+    background:#0e0e10;
+  }
+  .conn-chip .sym{ font-family:'Oswald', sans-serif; color:var(--gold-bright); font-size:16px; display:block; }
+  .conn-chip .lbl{ font-size:9.5px; color:var(--muted); display:block; margin-top:3px; line-height:1.25; }
+  label.field-label{
+    font-size:12px; text-transform:uppercase; letter-spacing:.08em;
+    color: var(--muted); display:block; margin-bottom:8px;
+  }
+  input[type=text]{
+    width:100%;
+    background: #0e0e10;
+    border: 1px solid var(--line);
+    color: var(--white);
+    border-radius: 10px;
+    padding: 13px 15px;
+    font-size: 15px;
+    font-family: inherit;
+    outline:none;
+    transition: border-color .15s;
+  }
+  input[type=text]:focus{ border-color: var(--gold); }
+
+  .btn{
+    appearance:none; border:none; cursor:pointer;
+    font-family:'Oswald', sans-serif;
+    letter-spacing:.04em;
+    font-weight:600;
+    font-size:15px;
+    border-radius:10px;
+    padding: 14px 20px;
+    transition: transform .1s ease, filter .15s ease;
+    width:100%;
+  }
+  .btn:active{ transform: scale(.985); }
+  .btn-primary{
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-dim));
+    color:#161207;
+  }
+  .btn-primary:hover{ filter:brightness(1.08); }
+  .btn-primary:disabled{ opacity:.4; cursor:not-allowed; }
+  .btn-ghost{
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--white);
+    margin-top:10px;
+  }
+  .btn-ghost:hover{ border-color: var(--gold); color: var(--gold-bright); }
+
+  /* QUIZ SCREEN */
+  .progress-row{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom: 16px;
+    font-family:'Oswald', sans-serif;
+    font-size:12.5px;
+    color: var(--muted);
+    letter-spacing:.05em;
+    text-transform:uppercase;
+  }
+  .progress-row b{ color: var(--gold-bright); }
+  .progress-track{
+    height:6px; border-radius:999px; background:#0e0e10;
+    border:1px solid var(--line);
+    overflow:hidden; margin-bottom:24px;
+  }
+  .progress-fill{
+    height:100%; background: linear-gradient(90deg, var(--gold-dim), var(--gold-bright));
+    width:0%; transition: width .3s ease;
+  }
+  .topic-tag{
+    display:inline-block;
+    font-size:11px;
+    color: var(--gold);
+    border:1px solid var(--gold-dim);
+    background: rgba(232,172,46,.08);
+    border-radius:6px;
+    padding:3px 9px;
+    margin-bottom:14px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+  }
+  .question-text{
+    font-size: 17.5px;
+    line-height:1.55;
+    margin: 0 0 22px;
+    font-weight:500;
+    white-space: pre-line;
+  }
+  .options{ display:flex; flex-direction:column; gap:10px; margin-bottom:22px; }
+  .option{
+    text-align:left;
+    background: #0e0e10;
+    border: 1px solid var(--line);
+    color: var(--white);
+    border-radius: 10px;
+    padding: 13px 15px;
+    font-size: 14.5px;
+    line-height:1.45;
+    cursor:pointer;
+    display:flex; gap:12px; align-items:flex-start;
+    font-family: inherit;
+    transition: border-color .12s, background .12s;
+  }
+  .option:hover{ border-color: var(--gold-dim); }
+  .option .letter{
+    flex-shrink:0;
+    width:24px; height:24px;
+    border-radius:6px;
+    border: 1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Oswald', sans-serif;
+    font-size:12px;
+    color: var(--muted);
+  }
+  .option.correct{
+    border-color: var(--good);
+    background: rgba(63,174,106,.1);
+  }
+  .option.correct .letter{ border-color: var(--good); color: var(--good); }
+  .option.wrong{
+    border-color: var(--bad);
+    background: rgba(210,81,63,.1);
+  }
+  .option.wrong .letter{ border-color: var(--bad); color: var(--bad); }
+  .option.disabled{ cursor:default; }
+  .option.disabled:not(.correct):not(.wrong){ opacity:.45; }
+
+  .explain{
+    display:none;
+    font-size: 13.5px;
+    color: var(--muted);
+    background: #0e0e10;
+    border-left: 3px solid var(--gold-dim);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    line-height:1.55;
+  }
+  .explain.show{ display:block; }
+  .explain b{ color: var(--gold-bright); }
+
+  /* RESULT SCREEN */
+  .result-hero{ text-align:center; padding: 6px 0 20px; }
+  .result-score{
+    font-family:'Oswald', sans-serif;
+    font-size: 58px;
+    font-weight:700;
+    color: var(--gold-bright);
+    line-height:1;
+  }
+  .result-score span{ font-size:26px; color: var(--muted); }
+  .result-label{
+    margin-top:8px;
+    font-size:14px; color: var(--muted);
+  }
+  .result-msg{
+    text-align:center;
+    font-family:'Oswald', sans-serif;
+    font-size:17px;
+    margin: 4px 0 24px;
+    color: var(--white);
+  }
+  .btn-row{ display:flex; gap:10px; }
+  .btn-row .btn{ flex:1; }
+
+  /* RANKING */
+  .rank-list{ display:flex; flex-direction:column; gap:8px; margin: 18px 0 22px; }
+  .rank-item{
+    display:flex; align-items:center; gap:12px;
+    background:#0e0e10;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding: 11px 14px;
+  }
+  .rank-item.me{ border-color: var(--gold); background: rgba(232,172,46,.08); }
+  .rank-pos{
+    font-family:'Oswald', sans-serif;
+    font-weight:700; font-size:15px;
+    width:26px; text-align:center;
+    color: var(--muted);
+  }
+  .rank-item:nth-child(1) .rank-pos{ color: #f4c04a; }
+  .rank-item:nth-child(2) .rank-pos{ color: #cfcfcf; }
+  .rank-item:nth-child(3) .rank-pos{ color: #c98a4b; }
+  .rank-name{ flex:1; font-size:14px; font-weight:500; }
+  .rank-name small{ display:block; color:var(--muted); font-weight:400; font-size:11px; }
+  .rank-score{ font-family:'Oswald', sans-serif; color: var(--gold-bright); font-size:15px; }
+  .rank-empty{ text-align:center; color:var(--muted); font-size:13.5px; padding: 20px 0; }
+
+  .loading-note{ text-align:center; color:var(--muted); font-size:13px; margin-top:14px; }
+
+  footer.foot{
+    text-align:center; color: var(--muted); font-size:11.5px;
+    margin-top:22px; letter-spacing:.04em;
+  }
+
+  @media (max-width:480px){
+    .card{ padding: 22px 18px; }
+    .result-score{ font-size:46px; }
+    .connective-grid{ grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">
+    <div class="brand-badge">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L3 5.5V11c0 5.5 3.8 9.7 9 11 5.2-1.3 9-5.5 9-11V5.5L12 2z" stroke="#e8ac2e" stroke-width="1.4"/>
+        <path d="M9 6.5v9h3.5" stroke="#f4f2ec" stroke-width="1.8" stroke-linecap="square"/>
+        <path d="M9.3 15.2l1.7 1.4 1.7-1.4" stroke="#e8ac2e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <div class="eyebrow">Lidera Concursos</div>
+      <h1>Quiz · Conectivos <span>Lógicos</span></h1>
+    </div>
+  </div>
+
+  <div class="card">
+
+    <!-- START SCREEN -->
+    <div class="screen active" id="screen-start">
+      <p class="tagline">Questões estilo banca sobre os 5 principais conectivos lógicos: Conjunção, Disjunção Inclusiva, Disjunção Exclusiva, Condicional e Bicondicional. Responda, veja sua nota na hora e confira sua posição no ranking da turma.</p>
+
+      <div class="connective-grid">
+        <div class="conn-chip"><span class="sym">P∧Q</span><span class="lbl">Conjunção</span></div>
+        <div class="conn-chip"><span class="sym">P∨Q</span><span class="lbl">Disj. Inclusiva</span></div>
+        <div class="conn-chip"><span class="sym">P⊻Q</span><span class="lbl">Disj. Exclusiva</span></div>
+        <div class="conn-chip"><span class="sym">P→Q</span><span class="lbl">Condicional</span></div>
+        <div class="conn-chip"><span class="sym">P↔Q</span><span class="lbl">Bicondicional</span></div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-chip">📋 26 questões</div>
+        <div class="stat-chip">⏱️ ~12-15 min</div>
+        <div class="stat-chip">🏆 Ranking da turma</div>
+      </div>
+      <label class="field-label" for="playerName">Seu nome (aparece no ranking)</label>
+      <input type="text" id="playerName" placeholder="Ex: João Silva" maxlength="40" autocomplete="off">
+      <div style="height:18px"></div>
+      <button class="btn btn-primary" id="btnStart">Começar o quiz</button>
+      <button class="btn btn-ghost" id="btnSeeRankStart">Ver ranking</button>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div class="screen" id="screen-quiz">
+      <div class="progress-row">
+        <span>Questão <b id="qNum">1</b> de <span id="qTotal">26</span></span>
+        <span id="qScoreLive">Acertos: 0</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="topic-tag" id="qTopic">Tópico</div>
+      <p class="question-text" id="qText">Pergunta...</p>
+      <div class="options" id="qOptions"></div>
+      <div class="explain" id="qExplain"></div>
+      <button class="btn btn-primary" id="btnNext" disabled>Próxima questão</button>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div class="screen" id="screen-result">
+      <div class="result-hero">
+        <div class="result-score"><span id="resScore">0</span><span>/26</span></div>
+        <div class="result-label">acertos</div>
+      </div>
+      <div class="result-msg" id="resMsg">Resultado</div>
+      <div class="loading-note" id="saveNote">Salvando resultado no ranking...</div>
+      <div style="height:16px"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btnSeeRank">Ver ranking</button>
+        <button class="btn btn-ghost" id="btnRetry">Refazer quiz</button>
+      </div>
+    </div>
+
+    <!-- RANKING SCREEN -->
+    <div class="screen" id="screen-rank">
+      <p class="tagline" style="margin-bottom:4px;">Ranking Lidera Concursos — Conectivos Lógicos</p>
+      <div id="rankList" class="rank-list"></div>
+      <button class="btn btn-ghost" id="btnBackHome">Voltar ao início</button>
+    </div>
+
+  </div>
+
+  <footer class="foot">Lidera Concursos — Preparo · Disciplina · Aprovação</footer>
+</div>
+
+<script>
+/* ========================= QUESTION BANK ========================= */
+const QUESTIONS = [
+  // ---- CONJUNÇÃO ----
+  {
+    topic: "Conjunção (∧)",
+    q: "Considere P: \"O candidato fez a inscrição\" (V) e Q: \"O candidato pagou a taxa\" (F). O valor lógico de P ∧ Q é:",
+    options: ["Verdadeiro", "Falso", "Indeterminado", "Depende do contexto"],
+    correct: 1,
+    explain: "Na conjunção, basta uma das proposições ser falsa para o resultado ser falso. Como Q é falsa, P ∧ Q = F."
+  },
+  {
+    topic: "Conjunção (∧)",
+    q: "A proposição \"O sargento treina os recrutas e revisa o material da aula\" só será VERDADEIRA quando:",
+    options: [
+      "Pelo menos uma das duas ações ocorrer.",
+      "Nenhuma das duas ações ocorrer.",
+      "As duas ações ocorrerem simultaneamente.",
+      "Apenas a primeira ação ocorrer."
+    ],
+    correct: 2,
+    explain: "A conjunção (∧) exige que ambas as partes sejam verdadeiras ao mesmo tempo."
+  },
+  {
+    topic: "Conjunção (∧)",
+    q: "(CESPE) Em uma conjunção P ∧ Q, se soubermos apenas que a proposição composta é VERDADEIRA, podemos concluir corretamente que:",
+    options: [
+      "P é falsa.",
+      "Q é falsa.",
+      "P e Q são ambas verdadeiras.",
+      "Não é possível saber nada sobre P e Q."
+    ],
+    correct: 2,
+    explain: "A única forma de uma conjunção ser verdadeira é quando as duas proposições que a compõem são verdadeiras."
+  },
+  // ---- DISJUNÇÃO INCLUSIVA ----
+  {
+    topic: "Disjunção Inclusiva (∨)",
+    q: "Considere P (V) e Q (F). O valor lógico de P ∨ Q (disjunção inclusiva) é:",
+    options: ["Verdadeiro", "Falso", "Indeterminado", "Depende do contexto"],
+    correct: 0,
+    explain: "A disjunção inclusiva só é falsa quando as duas proposições são falsas. Como P é verdadeira, o resultado já é V."
+  },
+  {
+    topic: "Disjunção Inclusiva (∨)",
+    q: "\"Na abordagem, o policial pode usar algemas ou solicitar reforço.\" Essa disjunção inclusiva será FALSA somente quando:",
+    options: [
+      "O policial usar algemas, mas não solicitar reforço.",
+      "O policial solicitar reforço, mas não usar algemas.",
+      "O policial fizer as duas coisas.",
+      "O policial não fizer nenhuma das duas coisas."
+    ],
+    correct: 3,
+    explain: "A disjunção inclusiva (∨) só é falsa no único caso em que ambas as partes são falsas."
+  },
+  {
+    topic: "Disjunção Inclusiva (∨)",
+    q: "O único conectivo cujo valor lógico é FALSO apenas quando as duas proposições simples envolvidas são falsas é:",
+    options: ["A conjunção", "A disjunção inclusiva", "A disjunção exclusiva", "O bicondicional"],
+    correct: 1,
+    explain: "Essa é a regra de ouro da disjunção inclusiva (∨): falsa só no caso F-F, verdadeira em todos os outros."
+  },
+  // ---- DISJUNÇÃO EXCLUSIVA ----
+  {
+    topic: "Disjunção Exclusiva (⊻)",
+    q: "Considere P (V) e Q (F). O valor lógico de P ⊻ Q (disjunção exclusiva, \"ou... ou\") é:",
+    options: ["Verdadeiro", "Falso", "Indeterminado", "Depende do contexto"],
+    correct: 0,
+    explain: "A disjunção exclusiva é verdadeira quando os valores das proposições são diferentes. Como P≠Q (V e F), o resultado é V."
+  },
+  {
+    topic: "Disjunção Exclusiva (⊻)",
+    q: "\"Ou o recruta se alista no Exército, ou presta concurso para a Polícia Militar\" (alternativas excludentes). Em uma situação hipotética em que as DUAS coisas ocorreram, o valor lógico dessa disjunção exclusiva é:",
+    options: ["Verdadeiro", "Falso", "Indeterminado", "Depende do contexto"],
+    correct: 1,
+    explain: "Na disjunção exclusiva, quando as duas partes são verdadeiras ao mesmo tempo, o resultado é falso — é exatamente o que ela proíbe."
+  },
+  {
+    topic: "Disjunção Exclusiva (⊻)",
+    q: "A disjunção exclusiva \"ou P, ou Q\" é VERDADEIRA exatamente quando:",
+    options: [
+      "P e Q têm o mesmo valor lógico.",
+      "P e Q têm valores lógicos diferentes.",
+      "P e Q são ambas verdadeiras.",
+      "P e Q são ambas falsas."
+    ],
+    correct: 1,
+    explain: "A disjunção exclusiva é verdadeira apenas quando exatamente uma das proposições é verdadeira (valores diferentes)."
+  },
+  // ---- CONDICIONAL ----
+  {
+    topic: "Condicional (→)",
+    q: "Considere P (F) e Q (V). O valor lógico de P → Q é:",
+    options: ["Verdadeiro", "Falso", "Indeterminado", "Depende do contexto"],
+    correct: 0,
+    explain: "Quando o antecedente é falso, o condicional é sempre verdadeiro, independentemente do valor do consequente."
+  },
+  {
+    topic: "Condicional (→)",
+    q: "Considere P (V) e Q (F). O valor lógico de P → Q é:",
+    options: ["Verdadeiro", "Falso", "Indeterminado", "Depende do contexto"],
+    correct: 1,
+    explain: "Este é o único caso em que o condicional é falso: antecedente verdadeiro e consequente falso — a 'promessa quebrada'."
+  },
+  {
+    topic: "Condicional (→)",
+    q: "Considere P (F) e Q (F). O valor lógico de P → Q é:",
+    options: ["Verdadeiro", "Falso", "Indeterminado", "Depende do contexto"],
+    correct: 0,
+    explain: "Antecedente falso torna o condicional sempre verdadeiro, mesmo que o consequente também seja falso."
+  },
+  {
+    topic: "Condicional (→)",
+    q: "\"Se o candidato for aprovado no teste de aptidão física, então seguirá para o curso de formação.\" Essa condicional só é FALSA quando:",
+    options: [
+      "Ele não for aprovado no teste físico.",
+      "Ele for aprovado no teste físico e seguir para o curso.",
+      "Ele for aprovado no teste físico, mas não seguir para o curso.",
+      "Ele não for aprovado e ainda assim seguir para o curso."
+    ],
+    correct: 2,
+    explain: "O condicional só é falso quando o antecedente (aprovado) é verdadeiro e o consequente (seguiu para o curso) é falso."
+  },
+  {
+    topic: "Condicional (→)",
+    q: "(VUNESP - adaptada) Considere a afirmação: \"Se José é policial, então José é corajoso.\" Sabendo que José NÃO é corajoso, o que se pode concluir com certeza sobre José?",
+    options: [
+      "José é policial.",
+      "José não é policial.",
+      "Nada se pode concluir.",
+      "José é corajoso."
+    ],
+    correct: 1,
+    explain: "Se José fosse policial (P=V), pela condicional ele teria que ser corajoso (Q=V) — mas Q é falso. Logo, P também é falso: José não é policial (raciocínio da contrapositiva)."
+  },
+  {
+    topic: "Condicional (→)",
+    q: "Em uma tabela-verdade de uma proposição composta com 2 proposições simples ligadas pelo condicional (P → Q), quantas linhas apresentarão resultado FALSO?",
+    options: ["Nenhuma", "Uma", "Duas", "Três"],
+    correct: 1,
+    explain: "Das 4 linhas possíveis (V-V, V-F, F-V, F-F), apenas a linha V-F resulta em condicional falso."
+  },
+  // ---- BICONDICIONAL ----
+  {
+    topic: "Bicondicional (↔)",
+    q: "Considere P (V) e Q (V). O valor lógico de P ↔ Q é:",
+    options: ["Verdadeiro", "Falso", "Indeterminado", "Depende do contexto"],
+    correct: 0,
+    explain: "O bicondicional é verdadeiro quando as duas proposições têm o mesmo valor lógico — aqui, ambas verdadeiras."
+  },
+  {
+    topic: "Bicondicional (↔)",
+    q: "Considere P (F) e Q (V). O valor lógico de P ↔ Q é:",
+    options: ["Verdadeiro", "Falso", "Indeterminado", "Depende do contexto"],
+    correct: 1,
+    explain: "Como os valores de P e Q são diferentes, o bicondicional é falso."
+  },
+  {
+    topic: "Bicondicional (↔)",
+    q: "\"Uma figura geométrica é um quadrado se, e somente se, possuir 4 lados iguais e 4 ângulos retos.\" Essa proposição bicondicional será FALSA quando:",
+    options: [
+      "A figura for um quadrado e tiver as propriedades citadas.",
+      "A figura não for um quadrado e não tiver as propriedades citadas.",
+      "A figura tiver exatamente uma das duas condições, mas não a outra.",
+      "Nunca será falsa."
+    ],
+    correct: 2,
+    explain: "O bicondicional só é falso quando as duas partes têm valores lógicos diferentes — uma verdadeira e a outra falsa."
+  },
+  {
+    topic: "Bicondicional (↔)",
+    q: "O único conectivo cujo valor lógico é VERDADEIRO apenas quando as duas proposições possuem o MESMO valor lógico é:",
+    options: ["O condicional", "A disjunção exclusiva", "O bicondicional", "A conjunção"],
+    correct: 2,
+    explain: "Essa é a regra de ouro do bicondicional (↔): verdadeiro quando P e Q coincidem em valor lógico (V-V ou F-F)."
+  },
+  // ---- CLASSIFICAÇÃO / IDENTIFICAÇÃO ----
+  {
+    topic: "Classificação de conectivos",
+    q: "Classifique o conectivo predominante em: \"O policial está de plantão e está armado.\"",
+    options: ["Conjunção", "Disjunção inclusiva", "Condicional", "Bicondicional"],
+    correct: 0,
+    explain: "O conectivo 'e' une duas afirmações que precisam ser ambas verdadeiras — conjunção."
+  },
+  {
+    topic: "Classificação de conectivos",
+    q: "Classifique: \"Vou de ônibus ou vou de carro\" (podendo até ser os dois, dependendo do trecho).",
+    options: ["Disjunção exclusiva", "Condicional", "Disjunção inclusiva", "Conjunção"],
+    correct: 2,
+    explain: "Quando o 'ou' permite que as duas opções aconteçam juntas, trata-se da disjunção inclusiva."
+  },
+  {
+    topic: "Classificação de conectivos",
+    q: "Classifique: \"Se chover, então levarei guarda-chuva.\"",
+    options: ["Bicondicional", "Disjunção exclusiva", "Conjunção", "Condicional"],
+    correct: 3,
+    explain: "'Se... então' é a estrutura clássica do condicional (→)."
+  },
+  {
+    topic: "Classificação de conectivos",
+    q: "Classifique: \"Um número é par se, e somente se, é divisível por 2.\"",
+    options: ["Condicional", "Bicondicional", "Conjunção", "Disjunção inclusiva"],
+    correct: 1,
+    explain: "'Se e somente se' é a marca registrada do bicondicional (↔), onde as duas partes caminham sempre juntas."
+  },
+  {
+    topic: "Classificação de conectivos",
+    q: "Classifique: \"Ou você se alista no Exército, ou presta concurso para a PM\" (não pode ser os dois ao mesmo tempo, no sentido da frase).",
+    options: ["Conjunção", "Condicional", "Bicondicional", "Disjunção exclusiva"],
+    correct: 3,
+    explain: "O 'ou...ou' que exclui a possibilidade das duas opções juntas caracteriza a disjunção exclusiva."
+  },
+  // ---- MISTAS / BANCA ----
+  {
+    topic: "Questão mista (estilo banca)",
+    q: "(IBFC - adaptada) Sabendo que a proposição \"P e Q\" é falsa e que P é verdadeira, pode-se concluir corretamente que:",
+    options: [
+      "Q é verdadeira.",
+      "Q é falsa.",
+      "Q pode ser V ou F.",
+      "A proposição é uma contradição."
+    ],
+    correct: 1,
+    explain: "Para a conjunção ser falsa com P verdadeira, obrigatoriamente Q precisa ser falsa (basta uma falsa para a conjunção falhar)."
+  },
+  {
+    topic: "Questão mista (estilo banca)",
+    q: "(CONSULPLAN - adaptada) Sabendo que a proposição \"P ou Q\" (disjunção inclusiva) é falsa, pode-se concluir corretamente que:",
+    options: [
+      "P é verdadeira e Q é falsa.",
+      "P e Q são ambas verdadeiras.",
+      "P e Q são ambas falsas.",
+      "Não é possível saber nada sobre P e Q."
+    ],
+    correct: 2,
+    explain: "A única forma de uma disjunção inclusiva ser falsa é quando as duas proposições que a compõem são falsas."
+  },
+  {
+    topic: "Questão mista (estilo banca)",
+    q: "Sabendo que a proposição \"P → Q\" é falsa, pode-se concluir corretamente sobre os valores de P e Q que:",
+    options: [
+      "P é verdadeira e Q é falsa.",
+      "P é falsa e Q é verdadeira.",
+      "P e Q são ambas falsas.",
+      "P e Q são ambas verdadeiras."
+    ],
+    correct: 0,
+    explain: "O condicional só é falso em um único caso: antecedente (P) verdadeiro e consequente (Q) falso."
+  }
+];
+
+/* ========================= APP STATE ========================= */
+let order = [];
+let current = 0;
+let correctCount = 0;
+let playerName = "";
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+const screens = {
+  start: document.getElementById('screen-start'),
+  quiz: document.getElementById('screen-quiz'),
+  result: document.getElementById('screen-result'),
+  rank: document.getElementById('screen-rank'),
+};
+function showScreen(name){
+  Object.values(screens).forEach(s=>s.classList.remove('active'));
+  screens[name].classList.add('active');
+}
+
+document.getElementById('qTotal').textContent = QUESTIONS.length;
+
+document.getElementById('btnStart').addEventListener('click', () => {
+  const nameInput = document.getElementById('playerName');
+  playerName = nameInput.value.trim();
+  if(!playerName){
+    nameInput.style.borderColor = 'var(--bad)';
+    nameInput.placeholder = 'Digite seu nome para continuar';
+    nameInput.focus();
+    return;
+  }
+  order = shuffle(QUESTIONS.map((_,i)=>i));
+  current = 0;
+  correctCount = 0;
+  showScreen('quiz');
+  renderQuestion();
+});
+
+document.getElementById('btnSeeRankStart').addEventListener('click', () => {
+  showScreen('rank');
+  loadRanking();
+});
+document.getElementById('btnBackHome').addEventListener('click', () => {
+  showScreen('start');
+});
+document.getElementById('btnSeeRank').addEventListener('click', () => {
+  showScreen('rank');
+  loadRanking();
+});
+document.getElementById('btnRetry').addEventListener('click', () => {
+  order = shuffle(QUESTIONS.map((_,i)=>i));
+  current = 0;
+  correctCount = 0;
+  showScreen('quiz');
+  renderQuestion();
+});
+
+function renderQuestion(){
+  const idx = order[current];
+  const item = QUESTIONS[idx];
+
+  document.getElementById('qNum').textContent = current+1;
+  document.getElementById('qScoreLive').textContent = `Acertos: ${correctCount}`;
+  document.getElementById('progressFill').style.width = `${(current/order.length)*100}%`;
+  document.getElementById('qTopic').textContent = item.topic;
+  document.getElementById('qText').textContent = item.q;
+
+  const optsWrap = document.getElementById('qOptions');
+  optsWrap.innerHTML = '';
+  const explainEl = document.getElementById('qExplain');
+  explainEl.classList.remove('show');
+  explainEl.textContent = '';
+  document.getElementById('btnNext').disabled = true;
+
+  const letters = ['A','B','C','D','E'];
+  item.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.innerHTML = `<span class="letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.addEventListener('click', () => selectAnswer(i, item, optsWrap));
+    optsWrap.appendChild(btn);
+  });
+}
+
+function selectAnswer(i, item, optsWrap){
+  const buttons = optsWrap.querySelectorAll('.option');
+  buttons.forEach((b, idx) => {
+    b.classList.add('disabled');
+    b.disabled = true;
+    if(idx === item.correct) b.classList.add('correct');
+    if(idx === i && i !== item.correct) b.classList.add('wrong');
+  });
+  if(i === item.correct){
+    correctCount++;
+    document.getElementById('qScoreLive').textContent = `Acertos: ${correctCount}`;
+  }
+  const explainEl = document.getElementById('qExplain');
+  explainEl.innerHTML = `<b>Comentário:</b> ${item.explain}`;
+  explainEl.classList.add('show');
+  document.getElementById('btnNext').disabled = false;
+}
+
+document.getElementById('btnNext').addEventListener('click', () => {
+  current++;
+  if(current >= order.length){
+    finishQuiz();
+  } else {
+    renderQuestion();
+  }
+});
+
+function finishQuiz(){
+  document.getElementById('progressFill').style.width = '100%';
+  const total = order.length;
+  document.getElementById('resScore').textContent = correctCount;
+  document.querySelector('#screen-result .result-score span:last-child').textContent = `/${total}`;
+
+  const pct = correctCount/total;
+  let msg;
+  if(pct === 1) msg = "🏆 Nota máxima! Você domina os conectivos.";
+  else if(pct >= 0.8) msg = "🎯 Excelente! Está muito bem preparado(a).";
+  else if(pct >= 0.6) msg = "👍 Bom resultado, mas ainda dá pra melhorar.";
+  else if(pct >= 0.4) msg = "📚 Revise a tabela-verdade de cada conectivo, com atenção ao Condicional.";
+  else msg = "💪 Volte ao conteúdo e tente novamente — o esforço leva à aprovação.";
+  document.getElementById('resMsg').textContent = msg;
+
+  showScreen('result');
+  saveResult(total);
+}
+
+/* ========================= RANKING (SHARED STORAGE) ========================= */
+async function saveResult(total){
+  const note = document.getElementById('saveNote');
+  try{
+    const key = `conectivos-score:${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
+    const entry = {
+      name: playerName,
+      score: correctCount,
+      total: total,
+      pct: Math.round((correctCount/total)*100),
+      ts: Date.now()
+    };
+    const result = await window.storage.set(key, JSON.stringify(entry), true);
+    if(result){
+      note.textContent = "Resultado salvo no ranking da turma!";
+    } else {
+      note.textContent = "Não foi possível salvar no ranking agora.";
+    }
+  } catch(err){
+    note.textContent = "Não foi possível salvar no ranking agora.";
+    console.error('Storage error:', err);
+  }
+}
+
+async function loadRanking(){
+  const listEl = document.getElementById('rankList');
+  listEl.innerHTML = '<div class="rank-empty">Carregando ranking...</div>';
+  try{
+    const keysResult = await window.storage.list('conectivos-score:', true);
+    const keys = (keysResult && keysResult.keys) ? keysResult.keys : [];
+    if(keys.length === 0){
+      listEl.innerHTML = '<div class="rank-empty">Ainda não há resultados. Seja o primeiro a completar o quiz!</div>';
+      return;
+    }
+    const entries = [];
+    for(const k of keys){
+      try{
+        const r = await window.storage.get(k, true);
+        if(r && r.value){
+          entries.push(JSON.parse(r.value));
+        }
+      } catch(e){ /* skip missing/broken entries */ }
+    }
+    entries.sort((a,b) => (b.pct - a.pct) || (b.score - a.score) || (a.ts - b.ts));
+
+    listEl.innerHTML = '';
+    entries.slice(0, 50).forEach((e, i) => {
+      const div = document.createElement('div');
+      div.className = 'rank-item' + (e.name === playerName && i < 3 ? ' me' : '');
+      const date = new Date(e.ts);
+      const dateStr = date.toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'});
+      div.innerHTML = `
+        <div class="rank-pos">${i+1}º</div>
+        <div class="rank-name">${escapeHtml(e.name)}<small>${dateStr}</small></div>
+        <div class="rank-score">${e.score}/${e.total} · ${e.pct}%</div>
+      `;
+      listEl.appendChild(div);
+    });
+  } catch(err){
+    listEl.innerHTML = '<div class="rank-empty">Erro ao carregar o ranking. Tente novamente.</div>';
+    console.error('Load ranking error:', err);
+  }
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+</script>
+</body>
+</html>
